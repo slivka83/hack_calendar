@@ -9016,6 +9016,47 @@ const MEETUPS = [
   },
   {
     "type": "МИТАП",
+    "name": "X5 Data Picnic: Winter Edition",
+    "description": "Зимняя встреча Data-сообщества от X5 Tech: инженерные кейсы о защите общего ClickHouse-кластера от ресурсоёмких запросов с помощью AI, доработке Apache Flink под задачи дата-платформы и платформенном управлении Docker-образами для ML-команд. В финале — Open Talk «Data 2026: ожидания vs реальность» с экспертами крупных IT-компаний и X5 Engineering Bar с инженерными дискуссиями и нетворкингом. Конференц-зал Pulsar, Москва, 3-я улица Ямского Поля, д. 2, корп. 5А. Офлайн, без трансляции, 200 мест.",
+    "time": "18:00–23:00 мск",
+    "tasks": [],
+    "prize": null,
+    "participation": "По регистрации",
+    "format": "Формат: офлайн в Москве",
+    "lang": null,
+    "url": "https://ods.ai/events/x5tech-datapicnic-0312",
+    "registration": null,
+    "registration_iso": null,
+    "phases": null,
+    "talks": [
+      {
+        "time": "18:30",
+        "title": "Открытие X5 Data Picnic"
+      },
+      {
+        "time": "18:40",
+        "title": "ClickHouse Safety System"
+      },
+      {
+        "time": "19:10",
+        "title": "Назвался платформой — полезай в исходники: наш опыт с Apache Flink"
+      },
+      {
+        "time": "20:00",
+        "title": "От эксперимента до продакшена: управляем жизненным циклом Docker-образов для ML"
+      },
+      {
+        "time": "20:30",
+        "title": "Open Talk «Data 2026: ожидания vs реальность»"
+      }
+    ],
+    "links": null,
+    "start": "2026-12-03",
+    "end": "2026-12-03",
+    "start_approx": false
+  },
+  {
+    "type": "МИТАП",
     "name": "ML & Data Meetup RWB",
     "description": "ML & Data Meetup RWB о том, как устроены ML- и Data-системы в production: BerryLM-100B, inference-платформа на KServe, оптимизация логистики, синтетические данные для OCR и отбор эмбеддингов. Эксперты RWB, Авито, VK Tech и Neoflex делятся инженерными решениями, узкими местами и компромиссами из реальной практики. Два трека: ML «Train Before Midnight» — масштабирование обучения до 100B параметров, быстрый инференс и ML-биддинг; Data «Let It Flow, Let It Scale» — синтетика для OCR, отладка stateful-пайплайнов на Kafka, Flink, RocksDB и ClickHouse, отбор эмбеддингов и семантический слой для агентов. В конце — нетворкинг и новогодняя атмосфера.",
     "time": "13:00 мск",
