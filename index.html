@@ -325,6 +325,9 @@
     transition: color .15s, text-decoration-color .15s;
   }
   .n-line .n:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  @media (min-width: 601px) {
+    .n-line .n { flex: none; width: max-content; max-width: 100%; }
+  }
   .src {
     flex: none;
     display: inline-flex;
@@ -976,7 +979,7 @@
   </div>
 </div>
 
-<script src="data.js?v=20261203-1"></script>
+<script src="data.js?v=20261204-1"></script>
 <script>
 (function () {
   "use strict";
