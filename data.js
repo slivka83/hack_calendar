@@ -9238,5 +9238,78 @@ const MEETUPS = [
     "start": "2026-12-17",
     "end": "2026-12-17",
     "start_approx": false
+  },
+  {
+    "type": "КОНФ",
+    "name": "Data Ëлка 26 → 27",
+    "description": "Ежегодная новогодняя конференция ODS.AI: итоги 2026 года в NLP, Reliable ML, RecSys, Open Source, робототехнике, ALLMs, DS/ML-карьере, математике и ML, GenCV, MLOps и ML в медицине. Отдельный блок — разбор решений соревнования Avito ML cup 2026 и награждение победителей, а также офлайн-запись «Капитанского мостика». Проходит онлайн-трансляцией и офлайн в московском офисе Авито: нетворкинг, активности и новогодние подарки. Для офлайн-участия нужно заполнить анкету до 14 января 12:00 мск, число мест ограничено.",
+    "time": "11:00–22:00 мск",
+    "tasks": [],
+    "prize": null,
+    "participation": "Онлайн — свободно, офлайн — по анкете",
+    "format": "Формат: онлайн и офлайн в Москве",
+    "lang": null,
+    "url": "https://ods.ai/events/data-elka-2026",
+    "registration": "до 14.01",
+    "registration_iso": "2027-01-14",
+    "phases": null,
+    "talks": [
+      {
+        "time": null,
+        "title": "Итоги 2026 года в NLP"
+      },
+      {
+        "time": null,
+        "title": "Итоги 2026 года в Reliable ML"
+      },
+      {
+        "time": null,
+        "title": "Итоги 2026 года в RecSys"
+      },
+      {
+        "time": null,
+        "title": "Итоги 2026 года в Open Source (science)"
+      },
+      {
+        "time": null,
+        "title": "Итоги 2026 года в Robotics"
+      },
+      {
+        "time": null,
+        "title": "Итоги 2026 года в ALLMs"
+      },
+      {
+        "time": null,
+        "title": "Итоги 2026 года в DS/ML Career"
+      },
+      {
+        "time": null,
+        "title": "Итоги 2026 года в Mathematics & ML"
+      },
+      {
+        "time": null,
+        "title": "Итоги 2026 года в GenCV"
+      },
+      {
+        "time": null,
+        "title": "Итоги 2026 года в MLOps"
+      },
+      {
+        "time": null,
+        "title": "Итоги 2026 года в ML in Healthcare"
+      },
+      {
+        "time": null,
+        "title": "Разбор решений соревнования Avito ML cup 2026 и награждение победителей"
+      },
+      {
+        "time": null,
+        "title": "Офлайн-запись «Капитанского мостика»"
+      }
+    ],
+    "links": null,
+    "start": "2027-01-16",
+    "end": "2027-01-16",
+    "start_approx": false
   }
 ];
