@@ -9201,5 +9201,42 @@ const MEETUPS = [
     "start": "2026-12-10",
     "end": "2026-12-10",
     "start_approx": false
+  },
+  {
+    "type": "ВЕБИНАР",
+    "name": "Как ИИ-ассистент помогает управлять облаком и какую роль в этом играют OpenStack CLI, Terraform и API?",
+    "description": "Вебинар VK Cloud о том, как управлять облачной инфраструктурой с помощью ИИ-ассистента и инструментов OpenStack CLI, Terraform и API. Разберут, какие действия выполняет каждый инструмент, как ассистент работает с облачными ресурсами на примере VK Cloud, как проверять его действия и какие решения остаются за человеком. Полезно инженерам, DevOps-специалистам и тимлидам.",
+    "time": "11:00 мск",
+    "tasks": [],
+    "prize": null,
+    "participation": "По регистрации",
+    "format": "Формат: онлайн",
+    "lang": null,
+    "url": "https://cloud.vk.ru/events/kak-ii-assistent-pomogaet-upravlyat-oblakom/",
+    "registration": null,
+    "registration_iso": null,
+    "phases": null,
+    "talks": [
+      {
+        "time": null,
+        "title": "Какую роль играют OpenStack CLI, Terraform и API в управлении облаком"
+      },
+      {
+        "time": null,
+        "title": "Как ИИ-ассистент помогает работать с облачными ресурсами на примере VK Cloud"
+      },
+      {
+        "time": null,
+        "title": "Как проверять действия ассистента и какие решения остаются за человеком"
+      },
+      {
+        "time": null,
+        "title": "Чем различаются подходы к управлению инфраструктурой и когда их удобно применять"
+      }
+    ],
+    "links": null,
+    "start": "2026-12-17",
+    "end": "2026-12-17",
+    "start_approx": false
   }
 ];
