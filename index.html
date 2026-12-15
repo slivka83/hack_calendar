@@ -19,6 +19,7 @@
 })();
 </script>
 <style>
+  /* ---------- Tokens ---------- */
   :root {
     color-scheme: dark;
     --bg: #0d1322;
@@ -36,6 +37,7 @@
     --fmt-hybrid: #b18cff;
     --scroll-thumb: #2c3a63;
     --cal-sep: #a3264a;
+    --focus-ring: 2px solid var(--accent);
     --corner-w: 330px;
     --header-h: 34px;
     --row-h: 62px;
@@ -60,6 +62,8 @@
     --scroll-thumb: #b6c2de;
     --cal-sep: #801f3c;
   }
+
+  /* ---------- Reset and base ---------- */
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; }
   body {
@@ -71,6 +75,7 @@
     -webkit-font-smoothing: antialiased;
     transition: background-color .25s, color .25s;
   }
+  button, input, textarea { font: inherit; }
   ::selection { background: color-mix(in srgb, var(--accent) 40%, transparent); }
 
   /* ---------- Top bar ---------- */
@@ -84,7 +89,6 @@
     flex-wrap: wrap;
     transition: background-color .25s, border-color .25s;
   }
-  .title-block { min-width: 0; }
   .topbar h1 { display: flex; align-items: center; gap: 9px; font-size: 17px; font-weight: 700; letter-spacing: .2px; }
   .logo { flex: none; }
 
@@ -110,7 +114,7 @@
     transition: color .15s, text-decoration-color .15s;
   }
   .promo a:hover { color: var(--accent); text-decoration-color: var(--accent); }
-  .promo a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .promo a:focus-visible { outline: var(--focus-ring); outline-offset: 3px; border-radius: 4px; }
 
   .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
@@ -127,7 +131,6 @@
     background: none;
     border: 1px solid transparent;
     color: var(--muted);
-    font: inherit;
     font-size: 12px;
     padding: 4px 10px;
     border-radius: 7px;
@@ -141,24 +144,23 @@
     background: color-mix(in srgb, var(--accent) 16%, transparent);
     border-color: color-mix(in srgb, var(--accent) 40%, transparent);
   }
-  .seg-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .seg-btn:focus-visible { outline: var(--focus-ring); outline-offset: 1px; }
   .seg-btn:disabled { opacity: .4; cursor: default; }
   .is-hidden { display: none !important; }
 
-  .controls input[type="search"] {
+  .controls .search-input {
     background: var(--panel-2);
     border: 1px solid var(--border);
     color: var(--text);
     border-radius: 9px;
     padding: 7px 12px;
     width: 240px;
-    font: inherit;
     outline: none;
     transition: border-color .15s, box-shadow .15s;
   }
-  .controls input[type="search"]::placeholder { color: var(--muted); }
-  .controls input[type="search"]:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
-  .controls input[type="search"]:focus-visible {
+  .controls .search-input::placeholder { color: var(--muted); }
+  .controls .search-input:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+  .controls .search-input:focus-visible {
     border-color: var(--accent);
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
   }
@@ -179,14 +181,13 @@
     transition: color .15s, border-color .15s;
   }
   .icon-btn:hover { color: var(--text); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
-  .icon-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .icon-btn:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
 
   .suggest-btn {
     appearance: none;
     display: inline-flex;
     align-items: center;
     flex: none;
-    font: inherit;
     font-size: 13px;
     font-weight: 600;
     color: var(--text);
@@ -199,7 +200,7 @@
     transition: background-color .15s, border-color .15s;
   }
   .suggest-btn:hover { background: color-mix(in srgb, var(--accent) 44%, transparent); border-color: var(--accent); }
-  .suggest-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .suggest-btn:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
 
   /* ---------- Gantt ---------- */
   .gantt-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; }
@@ -325,6 +326,7 @@
     transition: color .15s, text-decoration-color .15s;
   }
   .n-line .n:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  .n-line .n:focus-visible { outline: var(--focus-ring); outline-offset: 3px; border-radius: 3px; }
   @media (min-width: 601px) {
     .n-line .n { flex: none; width: max-content; max-width: 100%; }
   }
@@ -338,8 +340,8 @@
     transition: color .15s, opacity .15s;
   }
   .name-row:hover .src, .src:hover, .src:focus-visible { color: var(--accent); opacity: 1; }
-  .src:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-  button.src { background: none; border: none; font: inherit; cursor: pointer; }
+  .src:focus-visible { outline: var(--focus-ring); outline-offset: 1px; }
+  button.src { background: none; border: none; cursor: pointer; }
 
   .chips { display: flex; flex-wrap: nowrap; gap: .38em; overflow: hidden; min-width: 0; width: max-content; font-size: 10.5px; }
   .chip {
@@ -391,7 +393,7 @@
   }
   .bar::before { content: ""; position: absolute; inset: -4px -2px; }
   .bar:hover { filter: brightness(1.2); transform: translateY(-50%) scaleY(1.12); }
-  .bar:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .bar:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
   .reg-mark {
     position: absolute;
     top: 50%;
@@ -445,7 +447,6 @@
     background: none;
     border: none;
     color: var(--accent);
-    font: inherit;
     font-size: 13px;
     cursor: pointer;
     padding: 2px 6px;
@@ -551,7 +552,6 @@
     width: 100%;
     min-width: 0;
     text-align: left;
-    font: inherit;
     font-size: 11px;
     line-height: 1.3;
     padding: 3px 6px;
@@ -584,7 +584,7 @@
   }
   .cal-ev-video svg { display: block; }
   .cal-ev:hover { filter: brightness(1.15); }
-  .cal-ev:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .cal-ev:focus-visible { outline: var(--focus-ring); outline-offset: 1px; }
   .cal-ev--online { --ev: var(--fmt-online); }
   .cal-ev--offline { --ev: var(--fmt-offline); }
   .cal-ev--hybrid { --ev: var(--fmt-hybrid); }
@@ -627,7 +627,7 @@
   .cal-agenda-ev .cal-ev-name { flex: 1 1 auto; white-space: normal; overflow: visible; text-overflow: clip; }
   .cal-agenda-until { flex: none; color: var(--muted); font-size: 11px; }
 
-  /* ---------- Tooltip ---------- */
+  /* ---------- Tooltip and event card ---------- */
   .tooltip {
     position: fixed;
     z-index: 100;
@@ -669,7 +669,7 @@
   .tt-ico { flex: none; }
   .tt-link { color: var(--accent); text-underline-offset: 3px; }
   .tt-link:hover, .tt-link:focus-visible { color: var(--bar-hi); }
-  button.tt-link { background: none; border: none; padding: 0; font: inherit; font-weight: 600; cursor: pointer; }
+  button.tt-link { background: none; border: none; padding: 0; font-weight: 600; cursor: pointer; }
   .tt-cal { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 10px; }
   .tt-cal .tt-link { font-weight: 600; }
   .tt-cols { display: grid; grid-template-columns: 1fr; gap: 0; align-items: start; }
@@ -684,10 +684,14 @@
   .tt-links .tt-list { margin: 0 0 0 20px; }
   .tt-side-link { display: inline-block; margin: 2px 0 6px; font-weight: 600; }
   @media (max-width: 700px) {
-    .tt-cols--side { grid-template-columns: 1fr; gap: 0; }
-    .tt-cols--side .tt-col-side { border-left: none; padding-left: 0; border-top: 1px solid var(--border); margin-top: 12px; padding-top: 10px; }
-    .tt-cols--split { grid-template-columns: 1fr; gap: 0; }
-    .tt-cols--split .tt-program { border-left: none; padding-left: 0; border-top: 1px solid var(--border); margin-top: 12px; padding-top: 10px; }
+    .tt-cols--side, .tt-cols--split { grid-template-columns: 1fr; gap: 0; }
+    .tt-cols--side .tt-col-side, .tt-cols--split .tt-program {
+      border-left: none;
+      padding-left: 0;
+      border-top: 1px solid var(--border);
+      margin-top: 12px;
+      padding-top: 10px;
+    }
   }
 
   /* ---------- Modal ---------- */
@@ -725,7 +729,6 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font: inherit;
     font-size: 18px;
     line-height: 1;
     color: var(--muted);
@@ -735,7 +738,7 @@
     cursor: pointer;
   }
   .modal-close:hover { color: var(--text); background: var(--panel-2); }
-  .modal-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .modal-close:focus-visible { outline: var(--focus-ring); outline-offset: 1px; }
   .modal--suggest { width: min(480px, 100%); }
   .suggest-head { font-size: 15px; font-weight: 700; margin: 0 0 12px; }
   .suggest-label { display: block; color: var(--muted); font-size: 12px; margin: 10px 0 4px; }
@@ -746,7 +749,6 @@
     color: var(--text);
     border-radius: 9px;
     padding: 8px 12px;
-    font: inherit;
     outline: none;
     resize: vertical;
     transition: border-color .15s, box-shadow .15s;
@@ -760,7 +762,6 @@
     appearance: none;
     width: 100%;
     margin-top: 14px;
-    font: inherit;
     font-size: 13px;
     font-weight: 600;
     color: var(--text);
@@ -772,18 +773,19 @@
     transition: background-color .15s, border-color .15s;
   }
   .suggest-submit:hover { background: color-mix(in srgb, var(--accent) 30%, transparent); border-color: var(--accent); }
-  .suggest-submit:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .suggest-submit:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
   .suggest-submit:disabled { opacity: .55; cursor: default; }
   .suggest-status { font-size: 12.5px; margin: 8px 0 0; }
   .suggest-status.is-ok { color: var(--fmt-online); }
   .suggest-status.is-err { color: var(--today); }
 
+  /* ---------- Responsive ---------- */
   @media (max-width: 1439px) {
     .promo { display: none; }
   }
   @media (min-width: 1440px) and (max-width: 1599px) {
     .topbar { gap: 14px; }
-    .controls input[type="search"] { width: 170px; }
+    .controls .search-input { width: 170px; }
     .promo { font-size: 11px; }
   }
   @media (max-width: 900px) {
@@ -809,7 +811,7 @@
     .cal-nav #calPrev, .cal-nav #calNext { font-size: 14px; padding: 2px 8px; }
     #rangeGroup, #calNav { order: 1; }
     #filterGroup, #fmtGroup { order: 2; }
-    .controls input[type="search"] {
+    .controls .search-input {
       order: 3;
       flex: 1 1 150px;
       width: auto;
@@ -884,9 +886,7 @@
 <body>
 
 <header class="topbar">
-  <div class="title-block">
-    <h1><img class="logo" src="favicon.svg" alt="" width="26" height="26">ML-Gantt</h1>
-  </div>
+  <h1><img class="logo" src="favicon.svg" alt="" width="26" height="26">ML-Gantt</h1>
   <div class="seg tabs" id="tabGroup" role="tablist" aria-label="Разделы календаря">
     <button type="button" class="seg-btn is-active" data-tab="comp" role="tab" aria-selected="true">Соревнования</button>
     <button type="button" class="seg-btn" data-tab="event" role="tab" aria-selected="false">Мероприятия</button>
@@ -923,7 +923,7 @@
       <button type="button" class="seg-btn" data-filter="signup" aria-pressed="false"
               title="Регистрация ещё открыта">Записаться</button>
     </div>
-    <input id="search" type="search" placeholder="Поиск по названию, задаче или типу…"
+    <input id="search" class="search-input" type="search" placeholder="Поиск по названию, задаче или типу…"
            aria-label="Поиск событий" title="Нажмите «/», чтобы перейти к поиску">
     <button id="suggestBtn" class="suggest-btn" type="button"
             aria-haspopup="dialog" aria-controls="suggestBackdrop">Предложить</button>
@@ -964,7 +964,7 @@
 </div>
 
 <div class="modal-backdrop hidden" id="suggestBackdrop">
-  <div class="modal modal--suggest" role="dialog" aria-modal="true" aria-label="Предложить событие">
+  <div class="modal modal--suggest" id="suggestDialog" role="dialog" aria-modal="true" aria-label="Предложить событие">
     <button type="button" class="modal-close" id="suggestClose" aria-label="Закрыть">&times;</button>
     <div class="suggest-head">Предложить событие</div>
     <form id="suggestForm">
@@ -1000,6 +1000,7 @@
   const FEEDBACK_EMAIL = "slivka_83@mail.ru";
   const SEARCH_PLACEHOLDER = "Поиск по названию, задаче или типу…";
   const SEARCH_PLACEHOLDER_MOBILE = "Поиск событий…";
+  const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
   const MONTHS = ["Янв", "Фев", "Мар", "Апр", "Май", "Июн", "Июл", "Авг", "Сен", "Окт", "Ноя", "Дек"];
   const MONTHS_FULL = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь",
@@ -1048,7 +1049,7 @@
   };
 
   /* ==========================================================================
-     Элементы страницы
+     DOM
      ========================================================================== */
 
   const byId = id => document.getElementById(id);
@@ -1070,6 +1071,7 @@
   const modalContent = byId("modalContent");
   const modalClose = byId("modalClose");
   const suggestBackdrop = byId("suggestBackdrop");
+  const suggestDialog = byId("suggestDialog");
   const suggestClose = byId("suggestClose");
   const suggestBtn = byId("suggestBtn");
   const suggestForm = byId("suggestForm");
@@ -1209,11 +1211,15 @@
   const isMobile = () => window.innerWidth <= MOBILE_MAX;
   const isHttp = url => /^https?:\/\//i.test(url || "");
   const pad2 = n => (n < 10 ? "0" : "") + n;
+  const isEditable = node =>
+    Boolean(node && (node.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(node.tagName)));
 
   const parseISO = iso => {
     const [y, m, d] = iso.split("-").map(Number);
     return new Date(y, m - 1, d);
   };
+
+  const addDays = (date, days) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
 
   const fmtDate = (iso, withYear) => {
     const [year, month, day] = iso.split("-");
@@ -1247,9 +1253,11 @@
   }
 
   function addDaysISO(iso, days) {
-    const date = parseISO(iso);
-    date.setDate(date.getDate() + days);
-    return ymd(date);
+    return ymd(addDays(parseISO(iso), days));
+  }
+
+  function registrationPrefix(h) {
+    return /^с\s/i.test((h.registration || "").trim()) ? "с" : "до";
   }
 
   /* ==========================================================================
@@ -1260,7 +1268,7 @@
     const seen = new Set();
     const tags = [];
     (h.tasks || []).forEach(task => {
-      const match = task.match(/^\[([^\]]+)\]/);
+      const match = String(task).match(/^\[([^\]]+)\]/);
       if (!match) return;
       match[1].split(/[,/]+/).forEach(part => {
         const tag = part.trim().toUpperCase();
@@ -1350,8 +1358,8 @@
 
   function regDeadline(h) {
     if (h.registration_iso) return parseISO(h.registration_iso);
-    if (!h.registration || !h.registration.startsWith("до ")) return null;
-    const match = h.registration.match(/^до (\d{1,2})\.(\d{1,2})$/);
+    if (!h.registration) return null;
+    const match = h.registration.match(/^до\s+(\d{1,2})\.(\d{1,2})$/);
     if (!match) return null;
     const month = Number(match[2]);
     const day = Number(match[1]);
@@ -1359,7 +1367,6 @@
     let best = null;
     for (const year of [start.getFullYear() - 1, start.getFullYear(), start.getFullYear() + 1]) {
       const date = new Date(year, month - 1, day);
-      if (date >= scale.min && date <= scale.max) return date;
       if (!best || Math.abs(date - start) < Math.abs(best - start)) best = date;
     }
     return best;
@@ -1452,7 +1459,7 @@
     return h.name.toLowerCase().includes(state.query) ||
       (h.type || "").toLowerCase().includes(state.query) ||
       (h.description || "").toLowerCase().includes(state.query) ||
-      (h.tasks || []).some(task => task.toLowerCase().includes(state.query));
+      (h.tasks || []).some(task => String(task).toLowerCase().includes(state.query));
   }
 
   /* ==========================================================================
@@ -1566,6 +1573,15 @@
     const line = el("div", "n-line");
     const name = el("span", "n", h.name);
     name.title = h.name;
+    name.setAttribute("role", "button");
+    name.tabIndex = 0;
+    name.addEventListener("click", () => openModal(h));
+    name.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openModal(h);
+      }
+    });
     line.appendChild(name);
 
     if (isHttp(h.url)) {
@@ -1595,7 +1611,6 @@
     const chips = renderChips(h);
     if (chips) info.appendChild(chips);
 
-    name.addEventListener("click", () => openModal(h));
     row.addEventListener("click", e => {
       if (!isMobile() || e.target.closest("a, button, .n")) return;
       openModal(h);
@@ -1612,7 +1627,7 @@
 
     for (const segment of segmentsOf(h)) {
       const x0 = xOf(parseISO(segment.start));
-      const x1 = xOf(new Date(parseISO(segment.end).getTime() + MS_DAY));
+      const x1 = xOf(addDays(parseISO(segment.end), 1));
       const width = x1 - x0;
       if (width <= 0) continue;
 
@@ -1749,10 +1764,14 @@
     const availableWidth = ganttWrap.clientWidth || window.innerWidth || 1000;
     scale.rowHeight = parseFloat(getComputedStyle(ganttWrap).getPropertyValue("--row-h")) || 62;
 
-    scale.width = 1000;
-    scale.dayWidth = scale.width / scale.totalDays;
-    scale.cells = buildCells();
-    ganttInner.append(renderGanttHeader(), renderGanttBody(items));
+    // На десктопе нужен предварительный проход, чтобы измерить ширину колонки
+    // имён по самому длинному названию. На мобильном она фиксированная.
+    if (!isMobile()) {
+      scale.width = 1000;
+      scale.dayWidth = scale.width / scale.totalDays;
+      scale.cells = buildCells();
+      ganttInner.replaceChildren(renderGanttHeader(), renderGanttBody(items));
+    }
 
     const cornerWidth = computeCornerWidth(availableWidth);
     const scrollbarWidth = ganttScroll.offsetWidth - ganttScroll.clientWidth;
@@ -1764,7 +1783,6 @@
     scale.dayWidth = scale.width / scale.totalDays;
     scale.cells = buildCells();
     ganttInner.style.setProperty("--timeline-w", scale.width + "px");
-
     ganttInner.replaceChildren(renderGanttHeader(), renderGanttBody(items));
     fitChips();
 
@@ -1845,7 +1863,9 @@
   function calendarTopMonth() {
     const list = calendarMonthList();
     if (!list.length) return null;
-    const edge = calendarScroll.scrollTop + calendarHeaderHeight() + 1;
+    // offsetTop считается от начала сетки; липкая шапка перекрывает ту же
+    // величину и в контенте, и во вьюпорте, поэтому она сокращается.
+    const edge = calendarScroll.scrollTop + 1;
     let current = list[0];
     list.forEach(monthKey => {
       const start = calendarMonthStart(monthKey);
@@ -1914,16 +1934,20 @@
     return btn;
   }
 
+  function timeSortKey(startTimes, h) {
+    const time = startTimes.get(h);
+    return time ? time.minutes : 24 * 60 + 1;
+  }
+
+  function compareStartThenTime(startTimes) {
+    return (a, b) => (parseISO(a.start) - parseISO(b.start)) ||
+      (timeSortKey(startTimes, a) - timeSortKey(startTimes, b));
+  }
+
   function renderAgenda(items) {
     calGrid.replaceChildren();
     const startTimes = new Map(items.map(h => [h, startTimeOf(h)]));
-    const sorted = items.slice().sort((a, b) => {
-      const byDate = parseISO(a.start) - parseISO(b.start);
-      if (byDate) return byDate;
-      const timeA = startTimes.get(a);
-      const timeB = startTimes.get(b);
-      return (timeA ? timeA.minutes : 24 * 60 + 1) - (timeB ? timeB.minutes : 24 * 60 + 1);
-    });
+    const sorted = items.slice().sort(compareStartThenTime(startTimes));
     const todayKey = ymd(todayMidnight());
     const fragment = document.createDocumentFragment();
     let currentMonth = "";
@@ -2015,13 +2039,9 @@
         byDay.get(key).push(h);
       }
     });
-    byDay.forEach(list => list.sort((a, b) => {
-      const timeA = startTimes.get(a);
-      const timeB = startTimes.get(b);
-      if (!timeA) return timeB ? 1 : 0;
-      if (!timeB) return -1;
-      return timeA.minutes - timeB.minutes;
-    }));
+    byDay.forEach(list => list.sort((a, b) =>
+      timeSortKey(startTimes, a) - timeSortKey(startTimes, b)
+    ));
 
     const todayTime = todayMidnight().getTime();
     const firstItem = items.reduce((a, h) => (parseISO(a.start) <= parseISO(h.start) ? a : h));
@@ -2030,10 +2050,9 @@
     const lastEnd = parseISO(lastItem.end);
     const from = new Date(firstStart.getFullYear(), firstStart.getMonth(), 1);
     const to = new Date(lastEnd.getFullYear(), lastEnd.getMonth(), 1);
-    const gridStart = new Date(from.getFullYear(), from.getMonth(), 1 - ((from.getDay() + 6) % 7));
+    const gridStart = addDays(from, -((from.getDay() + 6) % 7));
     const lastDayOfMonth = new Date(to.getFullYear(), to.getMonth() + 1, 0);
-    const gridEnd = new Date(to.getFullYear(), to.getMonth(),
-      lastDayOfMonth.getDate() + (6 - ((lastDayOfMonth.getDay() + 6) % 7)));
+    const gridEnd = addDays(to, lastDayOfMonth.getDate() - 1 + (6 - ((lastDayOfMonth.getDay() + 6) % 7)));
     const totalDays = Math.round((gridEnd - gridStart) / MS_DAY) + 1;
     const rows = totalDays / 7;
 
@@ -2051,7 +2070,7 @@
 
     const rowMonth = [];
     for (let row = 0; row < rows; row++) {
-      const date = new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + row * 7);
+      const date = addDays(gridStart, row * 7);
       const monthKey = ymOf(date);
       rowMonth.push(monthIndex.has(monthKey) ? monthIndex.get(monthKey) : (row === 0 ? 0 : months.length - 1));
     }
@@ -2081,8 +2100,7 @@
     const firstCells = new Map();
     for (let row = 0; row < rows; row++) {
       for (let column = 0; column < 7; column++) {
-        const date = new Date(gridStart.getFullYear(), gridStart.getMonth(),
-          gridStart.getDate() + row * 7 + column);
+        const date = addDays(gridStart, row * 7 + column);
         const monthKey = ymOf(date);
         const cell = el("div", "cal-day" +
           (column === 0 ? " cal-day--mon" : "") +
@@ -2260,14 +2278,16 @@
     if (time) line += " · " + time;
     if (h.registration) {
       line += " · рег. " + (wideYear && h.registration_iso
-        ? h.registration.split(" ")[0] + " " + fmtDate(h.registration_iso, true)
+        ? registrationPrefix(h) + " " + fmtDate(h.registration_iso, true)
         : h.registration);
     }
     return line;
   }
 
   function regLineOf(h) {
-    if (h.registration_iso) return "Рег. до " + fmtDate(h.registration_iso, showYear());
+    if (h.registration_iso) {
+      return "Рег. " + registrationPrefix(h) + " " + fmtDate(h.registration_iso, showYear());
+    }
     if (h.registration) return "Рег. " + h.registration;
     return null;
   }
@@ -2345,15 +2365,16 @@
     ));
     if (h.registration_iso) {
       const regText = fmtDate(h.registration_iso, showYear());
+      const prefix = registrationPrefix(h);
       row.appendChild(externalLink(
         googleCalendarUrl(
-          h.name + " — рег. до " + regText,
+          h.name + " — рег. " + prefix + " " + regText,
           h.registration_iso,
           h.registration_iso,
-          "Регистрация до " + regText + (h.url ? "\n" + h.url : "")
+          "Регистрация " + prefix + " " + regText + (h.url ? "\n" + h.url : "")
         ),
         "tt-link",
-        "Google (рег. до " + regText + ")"
+        "Google (рег. " + prefix + " " + regText + ")"
       ));
     }
     row.appendChild(button("tt-link", "Скачать .ics", () => downloadICS(h)));
@@ -2452,11 +2473,15 @@
       lines.push((phase.label ? phase.label.charAt(0).toUpperCase() + phase.label.slice(1) + ": " : "") +
         fmtRange(phase.start, phase.end, phase.start_approx, wideYear));
     });
-    if (h.time) lines.push("Время: " + h.time);
+    const time = timeOf(h);
+    if (time) lines.push("Время: " + time);
     if (h.description) lines.push(h.description);
     if (h.registration) {
-      const reg = h.registration_iso ? fmtDate(h.registration_iso, wideYear) : h.registration.replace(/^до\s*/i, "");
-      lines.push("Рег. до: " + reg);
+      if (h.registration_iso) {
+        lines.push("Рег. " + registrationPrefix(h) + ": " + fmtDate(h.registration_iso, wideYear));
+      } else {
+        lines.push("Рег. " + h.registration.replace(/^до\s*/i, ""));
+      }
     }
     if (h.prize) lines.push(stripLabel(h.prize));
     if (h.format) lines.push(stripLabel(h.format));
@@ -2533,13 +2558,14 @@
     lines.push("END:VEVENT");
     if (h.registration_iso) {
       const reg = fmtDate(h.registration_iso, wideYear);
+      const prefix = registrationPrefix(h);
       lines.push(
         "BEGIN:VEVENT",
         "UID:" + uid + "-reg@hack-calendar",
         "DTSTAMP:" + stamp,
         "DTSTART;VALUE=DATE:" + compactDate(h.registration_iso),
         "DTEND;VALUE=DATE:" + compactDate(addDaysISO(h.registration_iso, 1)),
-        "SUMMARY:" + icsEscape(h.name + " — рег. до " + reg),
+        "SUMMARY:" + icsEscape(h.name + " — рег. " + prefix + " " + reg),
         "DESCRIPTION:" + icsEscape("Дедлайн регистрации: " + reg + (h.url ? "\n" + h.url : ""))
       );
       if (h.url) lines.push("URL:" + h.url);
@@ -2578,14 +2604,17 @@
     tooltip.style.top = Math.max(margin, top) + "px";
   }
 
-  function showTip(e, h) {
+  function renderTipAt(x, y, h) {
     renderTip(h);
-    placeTip(e.clientX, e.clientY);
+    placeTip(x, y);
+  }
+
+  function showTip(e, h) {
+    renderTipAt(e.clientX, e.clientY, h);
   }
 
   function showTipAtRect(rect, h) {
-    renderTip(h);
-    placeTip(rect.right + 10, rect.top);
+    renderTipAt(rect.right + 10, rect.top, h);
   }
 
   function moveTip(e) {
@@ -2603,14 +2632,12 @@
   }
 
   function bindRowHover(nameRow, track) {
-    const on = () => {
-      nameRow.classList.add("is-hover");
-      track.classList.add("is-hover");
+    const setHover = on => {
+      nameRow.classList.toggle("is-hover", on);
+      track.classList.toggle("is-hover", on);
     };
-    const off = () => {
-      nameRow.classList.remove("is-hover");
-      track.classList.remove("is-hover");
-    };
+    const on = () => setHover(true);
+    const off = () => setHover(false);
     nameRow.addEventListener("mouseenter", on);
     nameRow.addEventListener("mouseleave", off);
     track.addEventListener("mouseenter", on);
@@ -2623,18 +2650,48 @@
 
   let modalLastFocus = null;
 
+  function isOpen(backdrop) {
+    return !backdrop.classList.contains("hidden");
+  }
+
+  function focusableIn(container) {
+    return Array.from(container.querySelectorAll(FOCUSABLE))
+      .filter(node => node.getClientRects().length > 0);
+  }
+
+  function trapFocus(container, e) {
+    const list = focusableIn(container);
+    if (!list.length) {
+      e.preventDefault();
+      return;
+    }
+    const first = list[0];
+    const last = list[list.length - 1];
+    const active = document.activeElement;
+    if (e.shiftKey) {
+      if (active === first || !container.contains(active)) {
+        e.preventDefault();
+        last.focus();
+      }
+    } else if (active === last || !container.contains(active)) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
   function openModal(h) {
     hideTip();
     modalLastFocus = document.activeElement;
     renderFull(modalContent, h);
     modalCard.classList.toggle("modal--wide", !!(h.talks && h.talks.length));
     modalCard.setAttribute("aria-label", h.name);
+    modalCard.scrollTop = 0;
     modalBackdrop.classList.remove("hidden");
     modalClose.focus();
   }
 
   function closeModal() {
-    if (modalBackdrop.classList.contains("hidden")) return;
+    if (!isOpen(modalBackdrop)) return;
     modalBackdrop.classList.add("hidden");
     modalContent.replaceChildren();
     if (modalLastFocus && typeof modalLastFocus.focus === "function") modalLastFocus.focus();
@@ -2670,7 +2727,7 @@
   }
 
   function closeSuggest() {
-    if (suggestBackdrop.classList.contains("hidden")) return;
+    if (!isOpen(suggestBackdrop)) return;
     clearTimeout(suggestCloseTimer);
     suggestBackdrop.classList.add("hidden");
     suggestForm.reset();
@@ -2827,19 +2884,33 @@
   });
 
   document.addEventListener("keydown", e => {
+    if (isOpen(suggestBackdrop)) {
+      if (e.key === "Tab") trapFocus(suggestDialog, e);
+      else if (e.key === "Escape") {
+        e.preventDefault();
+        closeSuggest();
+      }
+      return;
+    }
+    if (isOpen(modalBackdrop)) {
+      if (e.key === "Tab") trapFocus(modalCard, e);
+      else if (e.key === "Escape") {
+        e.preventDefault();
+        closeModal();
+      }
+      return;
+    }
+
     if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey &&
-        document.activeElement !== searchInput &&
-        suggestBackdrop.classList.contains("hidden")) {
+        document.activeElement !== searchInput && !isEditable(document.activeElement)) {
       e.preventDefault();
       searchInput.focus();
       return;
     }
 
     if (state.tab === "event" &&
-        modalBackdrop.classList.contains("hidden") &&
-        suggestBackdrop.classList.contains("hidden") &&
         (e.key === "ArrowLeft" || e.key === "ArrowRight") &&
-        !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) {
+        !isEditable(document.activeElement)) {
       e.preventDefault();
       shiftCalendarMonth(e.key === "ArrowLeft" ? -1 : 1);
       return;
@@ -2847,14 +2918,6 @@
 
     if (e.key !== "Escape") return;
 
-    if (!suggestBackdrop.classList.contains("hidden")) {
-      closeSuggest();
-      return;
-    }
-    if (!modalBackdrop.classList.contains("hidden")) {
-      closeModal();
-      return;
-    }
     if (state.query) {
       searchInput.value = "";
       state.query = "";
